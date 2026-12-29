@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember Meats</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    .navbar-custom {
+      background-color: rgba(15, 15, 15, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-title {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .brand-title .ember {
+      color: white;
+    }
+
+    .brand-title .meats {
+      color: red;
+    }
+
+    .nav-link, .navbar-toggler {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .navbar-toggler:hover {
+      color: red !important;
+      text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+      transform: translateY(-2px);
+    }
+
+    body {
+      background-color: #111;
+      color: white;
+    }
+
+    .hero {
+      height: 100vh;
+      background: url("https://images.unsplash.com/photo-1558030089-02acba3c214e?q=80&w=1931&auto=format&fit=crop") no-repeat left center / cover;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    #productos {
+      background-color: #0f0f0f;
+      color: white;
+    }
+
+    #productos h2 {
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .product-img {
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 1rem;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    .product-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+    }
+
+    #productos .btn {
+      border-radius: 30px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    #productos .btn-outline-light:hover {
+      background-color: #ff0000;
+      color: #fff;
+      border-color: #ff0000;
+    }
+
+    .footer {
+      background-color: #0d0d0d;
+    }
+
+    .footer-link:hover {
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+    }
+
+    .social-link {
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      color: red;
+      transform: translateY(-3px);
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
+    <div class="container">
+      <a class="navbar-brand brand-title" href="#">
+        <span class="ember">SOFTWARE EMBER</span> <span class="meats">MEATS</span>
+      </a>
+
+      <button class="navbar-toggler menu" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#productos">CATÁLOGO</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#about">ABOUT US</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#carrito">
+              <i class="bi bi-cart3 fs-5"></i>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="login.html">
+              <i class="bi bi-person-circle fs-5"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero d-flex align-items-center text-white">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-md-6 text-start">
+          <h1 class="display-3 fw-bold">El Sabor de Ember Meats</h1>
+          <p class="lead">Embutidos artesanales y carnes a la parrilla</p>
+          <a href="#productos" class="btn btn-danger btn-lg mt-3">Ver Catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos" class="py-5">
+    <div class="container text-center mb-5">
+      <h2 class="fw-bold text-white">Nuestros Productos</h2>
+      <p class="text-secondary">Embutidos artesanales con el auténtico sabor Ember Meats.</p>
+    </div>
+
+    <div class="container">
+
+      <div class="row align-items-center mb-5">
+        <div class="col-md-5 text-center">
+          <div class="p-2 bg-dark rounded-3 shadow-lg">
+            <img src="https://i.pinimg.com/1200x/da/c0/cf/dac0cfd3c6c41ac6a8f10b47b236561b.jpg" alt="Chorizo artesanal" class="img-fluid product-img">
+          </div>
+        </div>
+        <div class="col-md-7 mt-4 mt-md-0">
+          <h3 class="fw-bold text-white">Chorizo Artesanal</h3>
+          <p class="text-secondary">Carne seleccionada y especias tradicionales. Un clásico irresistible para asados o desayunos.</p>
+          <a href="#" class="btn btn-danger me-2 px-4">Comprar</a>
+          <a href="#" class="btn btn-outline-light px-4">Ver más</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center flex-md-row-reverse mb-5">
+        <div class="col-md-5 text-center">
+          <div class="p-2 bg-dark rounded-3 shadow-lg">
+            <img src="https://i.pinimg.com/736x/d1/e5/48/d1e548cadc05f2c8ec36601be9b0f29e.jpg" alt="Salchicha Premium" class="img-fluid product-img">
+          </div>
+        </div>
+        <div class="col-md-7 mt-4 mt-md-0">
+          <h3 class="fw-bold text-white">Salchicha Premium</h3>
+          <p class="text-secondary">Jugosa y perfectamente sazonada, ideal para la parrilla o el pan caliente de media tarde.</p>
+          <a href="#" class="btn btn-danger me-2 px-4">Comprar</a>
+          <a href="#" class="btn btn-outline-light px-4">Ver más</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-md-5 text-center">
+          <div class="p-2 bg-dark rounded-3 shadow-lg">
+            <img src="https://i.pinimg.com/1200x/2e/87/74/2e8774dfa9ac88a986d275fb6f365d0b.jpg" alt="Morcilla Especial" class="img-fluid product-img">
+          </div>
+        </div>
+        <div class="col-md-7 mt-4 mt-md-0">
+          <h3 class="fw-bold text-white">Morcilla Especial</h3>
+          <p class="text-secondary">Receta artesanal de la casa, con el punto justo de especias. Un sabor tradicional que no falla.</p>
+          <a href="#" class="btn btn-danger me-2 px-4">Comprar</a>
+          <a href="#" class="btn btn-outline-light px-4">Ver más</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer class="footer mt-5 pt-5 text-light bg-dark" id="about">
+    <div class="container px-4">
+      <div class="row gy-4 justify-content-center text-center">
+        <div class="col-md-4 d-flex flex-column align-items-center">
+          <h3 class="fw-bold mb-3">
+            <span style="color:white;">EMBER</span> <span style="color:red;">MEATS</span>
+          </h3>
+          <p class="text-secondary">
+            El auténtico sabor de los embutidos artesanales y carnes a la parrilla. 
+            Calidad, tradición y pasión por la buena comida.
+          </p>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column align-items-center">
+          <h5 class="fw-semibold mb-3 text-uppercase">Síguenos</h5>
+          <div>
+            <a href="#" class="text-secondary fs-4 me-3 social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-secondary fs-4 social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4 border-secondary">
+
+      <div class="text-center text-secondary small">
+        © 2025 <span style="color:red;">EMBER MEATS</span> | Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Carousel con estilo de Card 
+<div class="container my-5">
+  <h2 class="text-center mb-4">Nuestros Productos</h2>
+  
+  <div id="cardCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      
+
+      <div class="carousel-item active">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1015/400/600" alt="">
+              <div class="overlay"><p>Chorizo Artesanal</p></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1019/400/600" alt="">
+              <div class="overlay"><p>Salchicha Premium</p></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1025/400/600" alt="">
+              <div class="overlay"><p>Morcilla Especial</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="carousel-item">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1031/400/600" alt="">
+              <div class="overlay"><p>Costillas BBQ</p></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1035/400/600" alt="">
+              <div class="overlay"><p>Chorizo Picante</p></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="custom-card">
+              <img src="https://picsum.photos/id/1040/400/600" alt="">
+              <div class="overlay"><p>Carne Ahumada</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#cardCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#cardCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div> 
+
+        /* .custom-card {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        height: 420px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        .custom-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+        }
+        .custom-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+        .custom-card .overlay {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        }
+        .custom-card .overlay p {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: white;
+        text-shadow: 0 0 10px rgba(0,0,0,0.7);
+        } */
+         
+        -->
+
